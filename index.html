@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Service Cloud Quiz Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Service Cloud Quiz Lab home">
+        <span class="brand-mark">SC</span>
+        <span><strong>Quiz Lab</strong><small>Salesforce Service Cloud</small></span>
+      </a>
+      <div class="header-right">
+        <span class="local-pill"><i></i> Runs locally</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="loading-view" class="loading-view panel">
+        <div class="loader"></div>
+        <h1>Preparing your question bank</h1>
+        <p>Loading your local JSON file…</p>
+      </section>
+
+      <section id="error-view" class="panel error-panel hidden">
+        <div class="eyebrow">Could not load questions</div>
+        <h1>One small setup issue</h1>
+        <p id="error-message"></p>
+        <div class="tip"><strong>Tip:</strong> Start a local server from the application folder, then open the address it prints.</div>
+      </section>
+
+      <section id="setup-view" class="hidden">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">YOUR PERSONAL PRACTICE SPACE</div>
+            <h1>Build confidence.<br><span>One question at a time.</span></h1>
+            <p>Practice Service Cloud questions at your own pace. Choose how you want to learn, then start a fresh run whenever you like.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="art-card"><span class="art-check">✓</span><span class="art-line wide"></span><span class="art-line"></span><span class="art-line short"></span><div class="art-dots"><b></b><b></b><b></b></div></div>
+            <div class="floating-tag tag-top">FOCUS MODE</div><div class="floating-tag tag-bottom">193 QUESTIONS</div>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <section class="panel settings-panel">
+            <div class="section-heading">
+              <div><div class="eyebrow">SESSION SETUP</div><h2>Make it yours</h2></div>
+              <span class="bank-count"><strong id="total-count">193</strong><small>in question bank</small></span>
+            </div>
+
+            <div class="setting-block">
+              <label class="field-label">Learning mode</label>
+              <div class="mode-switch" role="group" aria-label="Learning mode">
+                <button type="button" class="mode-option active" data-mode="quiz" aria-pressed="true">
+                  <span class="mode-icon">◎</span><span><strong>Quiz mode</strong><small>See answers at the end</small></span>
+                </button>
+                <button type="button" class="mode-option" data-mode="study" aria-pressed="false">
+                  <span class="mode-icon">✦</span><span><strong>Study mode</strong><small>Instant feedback per question</small></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <div class="label-row"><label class="field-label" for="question-count">Number of questions</label><span class="muted" id="count-hint">1–193</span></div>
+              <div class="count-control">
+                <input id="question-count" type="number" min="1" max="193" value="25" inputmode="numeric">
+                <div class="quick-counts">
+                  <button type="button" data-count="10">10</button><button type="button" data-count="25" class="selected">25</button><button type="button" data-count="50">50</button><button type="button" data-count="all">All</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <label class="field-label">Question order</label>
+              <div class="choice-row">
+                <label class="radio-card"><input type="radio" name="order" value="ordered"><span class="radio-dot"></span><span><strong>Ordered</strong><small>Follow question IDs</small></span></label>
+                <label class="radio-card selected"><input type="radio" name="order" value="random" checked><span class="radio-dot"></span><span><strong>Randomized</strong><small>Mix the questions</small></span></label>
+              </div>
+            </div>
+
+            <div class="setting-block toggles">
+              <label class="toggle-row"><span><strong>Exclude warning questions</strong><small>Skip questions with reviewer notes</small></span><input id="exclude-warnings" type="checkbox"><i class="toggle"></i></label>
+              <label class="toggle-row"><span><strong>Shuffle answer options</strong><small>Change A/B/C option order</small></span><input id="shuffle-options" type="checkbox"><i class="toggle"></i></label>
+              <label class="toggle-row"><span><strong>Show original question ID</strong><small>Display the source ID beside each question</small></span><input id="show-original-id" type="checkbox" checked><i class="toggle"></i></label>
+            </div>
+
+            <button id="start-button" class="primary-button full-button">Start practice <span>→</span></button>
+            <p class="privacy-note"><span>⌑</span> Your questions and results stay in this browser session. Nothing is sent anywhere.</p>
+          </section>
+
+          <aside class="side-column">
+            <div class="panel info-panel">
+              <div class="info-icon">✧</div>
+              <h3>Choose your rhythm</h3>
+              <p><strong>Quiz mode</strong> keeps correct answers hidden until you finish. <strong>Study mode</strong> reveals the answer and source note immediately after each submission.</p>
+            </div>
+            <div class="panel bank-panel">
+              <div class="bank-top"><span class="eyebrow">QUESTION BANK</span><span class="bank-status"><i></i> Ready</span></div>
+              <div class="bank-number" id="bank-number">193</div>
+              <div class="bank-caption">questions available</div>
+              <div class="bank-bar"><span id="warning-bar"></span></div>
+              <div class="bank-legend"><span><i class="legend-all"></i> All questions</span><span><i class="legend-warning"></i> <b id="warning-count">23</b> with notes</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="practice-view" class="hidden">
+        <div class="practice-top">
+          <button id="exit-button" class="text-button">← Settings</button>
+          <div class="practice-meta"><span id="mode-chip" class="mode-chip">QUIZ MODE</span><span id="progress-label">Question 1 of 25</span></div>
+        </div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <div class="question-layout">
+          <section class="panel question-panel">
+            <div class="question-kicker"><span id="question-number">QUESTION 01</span><span id="question-source-id" class="source-id"></span><span id="warning-chip" class="warning-chip hidden">⚑ REVIEW NOTE</span></div>
+            <h1 id="question-text"></h1>
+            <p class="select-hint" id="select-hint">Select one answer</p>
+            <div id="options-list" class="options-list"></div>
+            <div id="feedback-panel" class="feedback-panel hidden" aria-live="polite"></div>
+            <div class="question-actions">
+              <span id="answered-count" class="answered-count">0 answered</span>
+              <button id="submit-button" class="primary-button" disabled>Submit answer <span>→</span></button>
+              <button id="next-button" class="primary-button hidden">Next question <span>→</span></button>
+            </div>
+          </section>
+          <aside class="panel progress-panel">
+            <div class="progress-panel-head"><div class="eyebrow">YOUR SESSION</div><span id="session-mode-label">Quiz</span></div>
+            <div class="session-stat"><strong id="session-progress">1<span>/25</span></strong><small>Current question</small></div>
+            <div class="mini-progress"><span id="mini-progress-bar"></span></div>
+            <div class="session-divider"></div>
+            <div class="session-detail"><span>Answered</span><strong id="side-answered">0</strong></div>
+            <div class="session-detail"><span>Remaining</span><strong id="side-remaining">25</strong></div>
+            <div class="session-detail"><span>Warnings included</span><strong id="side-warnings">23</strong></div>
+            <div class="session-tip"><span>✦</span><p id="session-tip-text">Your answers stay hidden until you finish the quiz.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="results-view" class="hidden">
+        <div class="results-heading">
+          <div><div class="eyebrow">SESSION COMPLETE</div><h1 id="results-title">Nicely done.</h1><p id="results-subtitle">Here’s how you did.</p></div>
+          <button id="new-run-button" class="primary-button">New practice <span>↻</span></button>
+        </div>
+        <div class="results-overview">
+          <div class="panel score-card">
+            <div class="score-ring" id="score-ring"><div><strong id="score-percent">0%</strong><small>score</small></div></div>
+            <div><div class="eyebrow">YOUR RESULT</div><h2 id="score-title">Keep building</h2><p id="score-message">Every attempt helps.</p></div>
+          </div>
+          <div class="panel metric-card"><span class="metric-icon correct-icon">✓</span><strong id="correct-total">0</strong><small>Correct</small></div>
+          <div class="panel metric-card"><span class="metric-icon wrong-icon">×</span><strong id="incorrect-total">0</strong><small>Incorrect</small></div>
+          <div class="panel metric-card"><span class="metric-icon skipped-icon">—</span><strong id="skipped-total">0</strong><small>Skipped</small></div>
+        </div>
+        <div class="results-list-panel panel">
+          <div class="results-list-header">
+            <div><div class="eyebrow">ANSWER REVIEW</div><h2>Question breakdown</h2></div>
+            <div class="result-filters" role="group" aria-label="Filter results">
+              <button class="filter-button active" data-filter="all">All <span id="filter-all-count">0</span></button>
+              <button class="filter-button" data-filter="incorrect">Incorrect <span id="filter-incorrect-count">0</span></button>
+              <button class="filter-button" data-filter="skipped">Skipped <span id="filter-skipped-count">0</span></button>
+            </div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </div>
+        <div class="results-footer"><span>✧ Practice is progress. Review the tricky ones and give it another go.</span><button id="retry-wrong-button" class="secondary-button">Retry incorrect & skipped</button></div>
+      </section>
+    </main>
+    <footer><span>QUIZ LAB</span><span>Personal study tool · Local only</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
