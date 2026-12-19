@@ -1,9 +1,8 @@
 (() => {
   "use strict";
 
-  const DATA_FILE = "agentforce_specialist_questions.json";
   const $ = (selector) => document.querySelector(selector);
-  const views = ["loading-view", "error-view", "setup-view", "practice-view", "results-view"];
+  const views = ["upload-view", "loading-view", "setup-view", "practice-view", "results-view"];
   const state = {
     bank: [], run: [], index: 0, mode: "quiz", selected: null,
     submitted: false, answers: [], settings: {}, startedAt: 0, filter: "all"
@@ -23,19 +22,32 @@
   const currentQuestion = () => state.run[state.index];
   const answeredCount = () => state.answers.filter(a => a && a.selected !== null).length;
 
-  async function loadQuestions() {
+  async function loadQuestions(file) {
+    if (!file) return;
+    $("#upload-error").classList.add("hidden");
+    $("#upload-error").textContent = "";
+    showView("loading-view");
+
     try {
-      const response = await fetch(DATA_FILE);
-      if (!response.ok) throw new Error(`The file returned ${response.status}.`);
-      const data = await response.json();
+      const data = JSON.parse(await file.text());
       if (!Array.isArray(data) || !data.length) throw new Error("The JSON file must contain an array of questions.");
-      const valid = data.filter(q => q && q.id && q.question && Array.isArray(q.options) && q.options.length && q.correctOption);
-      if (!valid.length) throw new Error("No valid questions were found. Check the JSON structure.");
+      const valid = data.filter(q =>
+        q && q.id && typeof q.question === "string" && q.question.trim() &&
+        Array.isArray(q.options) && q.options.length &&
+        q.options.every(option => option && option.mark != null && typeof option.text === "string") &&
+        q.correctOption && q.options.some(option => option.mark === q.correctOption)
+      );
+      if (valid.length !== data.length) throw new Error("Some questions have an invalid structure. Check the JSON file and try again.");
       state.bank = valid;
       $("#total-count").textContent = valid.length;
       $("#bank-number").textContent = valid.length;
       $("#question-count").max = valid.length;
-      $("#question-count").value = Math.min(25, valid.length);
+      const defaultCount = Math.min(25, valid.length);
+      $("#question-count").value = defaultCount;
+      const defaultPreset = [10, 25, 50].includes(defaultCount) ? String(defaultCount) : "all";
+      document.querySelectorAll(".quick-counts button").forEach(button => {
+        button.classList.toggle("selected", button.dataset.count === defaultPreset);
+      });
       $("#count-hint").textContent = `1–${valid.length}`;
       const warningCount = valid.filter(q => q.isWarning).length;
       $("#warning-count").textContent = warningCount;
@@ -43,8 +55,10 @@
       $("#side-warnings").textContent = warningCount;
       showView("setup-view");
     } catch (error) {
-      $("#error-message").textContent = `${error.message} Make sure ${DATA_FILE} is in the same folder as index.html and that you opened the app through a local web server (not by double-clicking the HTML file).`;
-      showView("error-view");
+      $("#upload-error").textContent = `Could not load "${file.name}": ${error.message}`;
+      $("#upload-error").classList.remove("hidden");
+      $("#question-file").value = "";
+      showView("upload-view");
     }
   }
 
@@ -313,6 +327,7 @@
   $("#exit-button").addEventListener("click", resetToSettings);
   $("#new-run-button").addEventListener("click", resetToSettings);
   $("#retry-wrong-button").addEventListener("click", () => startRun(true));
+  $("#question-file").addEventListener("change", event => loadQuestions(event.target.files[0]));
   document.querySelectorAll(".filter-button").forEach(button => button.addEventListener("click", () => {
     state.filter = button.dataset.filter;
     document.querySelectorAll(".filter-button").forEach(b => b.classList.toggle("active", b === button));
@@ -332,5 +347,5 @@
   });
 
   setupModeButtons();
-  loadQuestions();
+  showView("upload-view");
 })();

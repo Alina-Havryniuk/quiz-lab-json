@@ -1,7 +1,13 @@
 # Quiz Lab JSON
 
-Static Salesforce practice quiz. The app loads questions from
-`agentforce_specialist_questions.json`.
+Static Salesforce practice quiz. When you open the app, select a JSON file
+containing your question bank. The file is read in your browser and is not
+uploaded to the site.
+
+The JSON must contain an array of questions. Each question needs an `id`,
+`question`, an `options` array (each option with `mark` and `text`), and a
+`correctOption` matching one of the option marks. Optional fields such as
+`originalId`, `isWarning`, and `warningText` are also supported.
 
 ## GitHub Pages
 

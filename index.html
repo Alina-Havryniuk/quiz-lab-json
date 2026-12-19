@@ -20,17 +20,20 @@
     </header>
 
     <main>
-      <section id="loading-view" class="loading-view panel">
-        <div class="loader"></div>
-        <h1>Preparing your question bank</h1>
-        <p>Loading your local JSON file…</p>
+      <section id="upload-view" class="upload-panel panel">
+        <div class="eyebrow">YOUR QUESTION BANK</div>
+        <h1>Select your question file</h1>
+        <p>Choose a JSON file to load your questions and start a practice session.</p>
+        <label class="field-label" for="question-file">Question bank JSON</label>
+        <input id="question-file" class="file-input" type="file" accept=".json,application/json">
+        <p id="upload-error" class="upload-error hidden" role="alert"></p>
+        <p class="upload-privacy">The file is read in your browser. It is not uploaded or stored by this app.</p>
       </section>
 
-      <section id="error-view" class="panel error-panel hidden">
-        <div class="eyebrow">Could not load questions</div>
-        <h1>One small setup issue</h1>
-        <p id="error-message"></p>
-        <div class="tip"><strong>Tip:</strong> Start a local server from the application folder, then open the address it prints.</div>
+      <section id="loading-view" class="loading-view panel hidden">
+        <div class="loader"></div>
+        <h1>Preparing your question bank</h1>
+        <p>Reading the selected JSON file…</p>
       </section>
 
       <section id="setup-view" class="hidden">
@@ -43,7 +46,7 @@
           <div class="hero-art" aria-hidden="true">
             <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
             <div class="art-card"><span class="art-check">✓</span><span class="art-line wide"></span><span class="art-line"></span><span class="art-line short"></span><div class="art-dots"><b></b><b></b><b></b></div></div>
-            <div class="floating-tag tag-top">FOCUS MODE</div><div class="floating-tag tag-bottom">193 QUESTIONS</div>
+            <div class="floating-tag tag-top">FOCUS MODE</div><div class="floating-tag tag-bottom">YOUR QUESTION BANK</div>
           </div>
         </div>
 
@@ -51,7 +54,7 @@
           <section class="panel settings-panel">
             <div class="section-heading">
               <div><div class="eyebrow">SESSION SETUP</div><h2>Make it yours</h2></div>
-              <span class="bank-count"><strong id="total-count">193</strong><small>in question bank</small></span>
+              <span class="bank-count"><strong id="total-count">0</strong><small>in question bank</small></span>
             </div>
 
             <div class="setting-block">
@@ -67,9 +70,9 @@
             </div>
 
             <div class="setting-block">
-              <div class="label-row"><label class="field-label" for="question-count">Number of questions</label><span class="muted" id="count-hint">1–193</span></div>
+              <div class="label-row"><label class="field-label" for="question-count">Number of questions</label><span class="muted" id="count-hint">1–0</span></div>
               <div class="count-control">
-                <input id="question-count" type="number" min="1" max="193" value="25" inputmode="numeric">
+                <input id="question-count" type="number" min="1" max="1" value="1" inputmode="numeric">
                 <div class="quick-counts">
                   <button type="button" data-count="10">10</button><button type="button" data-count="25" class="selected">25</button><button type="button" data-count="50">50</button><button type="button" data-count="all">All</button>
                 </div>
@@ -102,10 +105,10 @@
             </div>
             <div class="panel bank-panel">
               <div class="bank-top"><span class="eyebrow">QUESTION BANK</span><span class="bank-status"><i></i> Ready</span></div>
-              <div class="bank-number" id="bank-number">193</div>
+              <div class="bank-number" id="bank-number">0</div>
               <div class="bank-caption">questions available</div>
               <div class="bank-bar"><span id="warning-bar"></span></div>
-              <div class="bank-legend"><span><i class="legend-all"></i> All questions</span><span><i class="legend-warning"></i> <b id="warning-count">23</b> with notes</span></div>
+              <div class="bank-legend"><span><i class="legend-all"></i> All questions</span><span><i class="legend-warning"></i> <b id="warning-count">0</b> with notes</span></div>
             </div>
           </aside>
         </div>
@@ -137,7 +140,7 @@
             <div class="session-divider"></div>
             <div class="session-detail"><span>Answered</span><strong id="side-answered">0</strong></div>
             <div class="session-detail"><span>Remaining</span><strong id="side-remaining">25</strong></div>
-            <div class="session-detail"><span>Warnings included</span><strong id="side-warnings">23</strong></div>
+            <div class="session-detail"><span>Warnings included</span><strong id="side-warnings">0</strong></div>
             <div class="session-tip"><span>✦</span><p id="session-tip-text">Your answers stay hidden until you finish the quiz.</p></div>
           </aside>
         </div>
